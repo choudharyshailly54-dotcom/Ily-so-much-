@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Only Boy ❤️</title>
+    <style>
+        :root {
+            --starry-blue: #1a1a2e;
+            --warm-pink: #ffafbd;
+            --rose-gold: #e5b1a1;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            /* Starry Night Gradient */
+            background: radial-gradient(circle at bottom, var(--warm-pink), var(--starry-blue) 80%);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Twinkling Stars Background */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .page {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .active { display: flex; animation: fadeIn 1s forwards; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* PAGE 1: FOG */
+        #fog-canvas {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(40px);
+            cursor: pointer;
+        }
+
+        #cat-gif {
+            width: 280px;
+            border-radius: 30px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+        }
+
+        /* PAGE 2: THE ROSE GOLD POLAROID */
+        .polaroid-frame {
+            width: 80%;
+            max-width: 350px;
+            background: white;
+            padding: 12px 12px 50px 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+            transform: rotate(-3deg);
+            position: relative;
+        }
+
+        .viewfinder {
+            width: 100%;
+            aspect-ratio: 1/1.5;
+            background: #111;
+            overflow: hidden;
+        }
+
+        #screenshot {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+        }
+
+        .caption {
+            position: absolute;
+            bottom: 12px; width: 100%;
+            font-family: 'Brush Script MT', cursive;
+            font-size: 1.5rem; color: #333;
+        }
+
+        /* PAGE 3: THE GLASS LETTER */
+        .glass-box {
+            width: 85%;
+            max-height: 70vh;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 30px;
+            overflow-y: auto;
+            text-align: left;
+            line-height: 1.8;
+            scrollbar-width: none;
+        }
+        .glass-box::-webkit-scrollbar { display: none; }
+
+        /* BUTTONS */
+        .btn {
+            margin-top: 25px;
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: 1.5px solid var(--rose-gold);
+            background: transparent;
+            color: var(--rose-gold);
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn:hover { background: var(--rose-gold); color: #1a1a2e; }
+
+        /* HEARTBEAT */
+        .heart { font-size: 90px; cursor: pointer; }
+        .pulse { animation: beat 0.8s infinite; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+        .flash {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: white; z-index: 200; display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgm" loop><source src="bg-music.mp3" type="audio/mpeg"></audio>
+    <div class="flash" id="flash"></div>
+
+    <div id="page1" class="page active">
+        <canvas id="fog-canvas"></canvas>
+        <img src="cat-kiss.gif" id="cat-gif">
+        <p style="margin-top:20px; color: var(--rose-gold);">Wipe the screen, Bilauta...</p>
+        <button id="next1" class="btn" style="display:none;" onclick="go(2)">Enter Our Space</button>
+    </div>
+
+    <div id="page2" class="page">
+        <div class="polaroid-frame">
+            <div class="viewfinder">
+                <img src="kiss-ss.jpg" id="screenshot">
+            </div>
+            <div class="caption">You + 💄 + my lips =</div>
+        </div>
+        <button id="snap-btn" class="btn" onclick="snap()">Capture Our Memory</button>
+        <button id="next2" class="btn" style="display:none;" onclick="go(3)">Open My Note</button>
+    </div>
+
+    <div id="page3" class="page">
+        <div class="glass-box">
+            <p style="font-size: 1.05rem;">
+                Okay, so like, I’m actually so deep in my feels right now it’s embarrassing 😭. Happy Hug Day to my favorite and only boy💗.<br><br>
+                Honestly, if you told the December 11th version of me that I’d be this obsessed with someone I can’t even reach out and squeeze right now, I would’ve told you to touch grass. But here we are, and literally, all I want is to teleport into your room and never let go.<br><br>
+                I know I act all shy and cover my eyes when you tease me about that screen kiss (you’re literally a menace for that btw), but lowkey? It was the highlight of my life.<br><br>
+                I promise to be yours faithfully 💖 and the person who always says 'yes' to your chaos. I wish I could actually teleport to you right now and just put my head on your chest instead of sending you a link, but until then, this digital hug is all yours. I’m so incredibly lucky it’s you.<br><br>
+                Don’t get too cocky though, you still have to work for those blushes. I love you, always. 🎀✨
+            </p>
+        </div>
+        <button class="btn" onclick="go(4)">Finish</button>
+    </div>
+
+    <div id="page4" class="page">
+        <div class="heart" id="h" onmousedown="hStart()" onmouseup="hStop()" ontouchstart="hStart()" ontouchend="hStop()">🫂</div>
+        <h2 style="color: var(--rose-gold);">Hold for a Real Hug</h2>
+        <p style="opacity: 0.6;">I'm right here.</p>
+    </div>
+
+    <script>
+        const cvs = document.getElementById('fog-canvas');
+        const ctx = cvs.getContext('2d');
+        let musicStarted = false;
+
+        function init() {
+            cvs.width = window.innerWidth;
+            cvs.height = window.innerHeight;
+            ctx.fillStyle = 'rgba(255,255,255,0.92)';
+            ctx.fillRect(0,0,cvs.width,cvs.height);
+        }
+
+        function clear(e) {
+            if(!musicStarted) { document.getElementById('bgm').play(); musicStarted = true; }
+            const x = e.clientX || e.touches[0].clientX;
+            const y = e.clientY || e.touches[0].clientY;
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath(); ctx.arc(x, y, 50, 0, Math.PI*2); ctx.fill();
+            document.getElementById('next1').style.display = 'block';
+        }
+
+        cvs.addEventListener('mousemove', clear);
+        cvs.addEventListener('touchmove', clear);
+        window.onload = init;
+
+        function go(n) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page'+n).classList.add('active');
+        }
+
+        function snap() {
+            const f = document.getElementById('flash');
+            f.style.display = 'block';
+            setTimeout(() => {
+                f.style.display = 'none';
+                document.getElementById('screenshot').style.opacity = '1';
+                document.getElementById('snap-btn').style.display = 'none';
+                document.getElementById('next2').style.display = 'block';
+            }, 100);
+        }
+
+        let vib;
+        function hStart() {
+            document.getElementById('h').classList.add('pulse');
+            if (navigator.vibrate) vib = setInterval(() => navigator.vibrate([150, 100]), 500);
+        }
+        function hStop() {
+            document.getElementById('h').classList.remove('pulse');
+            clearInterval(vib);
+        }
+    </script>
+</body>
+</html>
